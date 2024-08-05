@@ -4091,7 +4091,7 @@ function! rails#yaml_parse_file(file) abort
   endif
   let erb = get(g:, 'rails_erb_yaml')
   let json = system('ruby -rjson -ryaml -rerb -e ' .
-        \ s:rquote('puts JSON.generate(YAML.load(' .
+        \ s:rquote('puts JSON.generate(YAML.unsafe_load(' .
         \   (erb ? 'ERB.new(ARGF.read).result' : 'ARGF.read').'))')
         \ . ' ' . s:rquote(a:file))
   if !v:shell_error && json =~# '^[[{]'
